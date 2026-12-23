@@ -13,7 +13,7 @@
   });
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('open')) { closeNav(); navToggle.focus(); } });
-  const colors = { Quark: '#75A6E5', Atom: '#53C8CC', Molecule: '#A5CFE0' };
+  const colors = { Quark: '#6CA8EE', Atom: '#42C6B7', Molecule: '#A78BFA' };
   const familyByName = Object.fromEntries(data.families.map(f => [f.name, f]));
   const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const number = value => Number(value).toLocaleString('en-US');
@@ -82,27 +82,45 @@
   const figures = {
     overview: {
       src: 'assets/overview.png',
-      label: 'model overview',
-      alt: 'Full-FT and LP performance of LaBraM at Scale models and starred Atom versions, compared with the strongest baseline.',
-      caption: 'LaBraM at Scale and the strongest baseline in Full-FT and LP.'
+      label: 'project overview',
+      alt: 'Overview of LaBraM at Scale: three pretraining corpora, fixed architecture scaling from 5.8M to 1.97B parameters, and headline 23-task Full-FT, LP, and EEG-Qwen3 transfer results.',
+      caption: 'Overview of LaBraM at Scale across three pretraining corpora (25.1k–79.9k hours, >500 datasets), ten encoder scales (5.8M–1.97B), and 23-task transfer.'
     },
-    parameters: {
-      src: 'assets/parameter_performance.png',
-      label: 'encoder size comparison',
-      alt: 'Encoder parameters versus Full-FT and LP performance for 29 pretrained configurations. Filled symbols show LaBraM at Scale; open circles show baselines.',
-      caption: 'Encoder size and downstream performance. Dashed lines mark the best baseline; the LP axis includes a break.'
+    leaderboards: {
+      src: 'assets/leaderboards.png',
+      label: 'benchmark leaderboards',
+      alt: 'Benchmark leaderboards comparing top scaled LaBraM encoders against external baselines across Full-FT, LP, FT-9, and LP-9 at last checkpoints.',
+      caption: 'Last-checkpoint leaderboards across all 23 tasks (Full-FT, LP) and the strict overlap-free 9-task subset (FT-9, LP-9).'
     },
-    duration: {
-      src: 'assets/duration_performance.png',
-      label: 'pretraining duration comparison',
-      alt: 'Pretraining hours versus Full-FT and LP performance for 29 pretrained configurations. Unreported durations appear in the NR column.',
-      caption: 'Pretraining duration and downstream performance. NR means duration not reported.'
+    domains: {
+      src: 'assets/domain_radar.png',
+      label: 'seven-domain transfer breadth',
+      alt: 'Seven-domain radar plots comparing Molecule-H (Full-FT) and Quark-G (LP) against the top eight external foundation models as percentages of domain-best balanced accuracy.',
+      caption: 'Seven-domain transfer breadth (% of domain-best): Molecule-H achieves 91%–100% across all 7 domains in Full-FT and Quark-G achieves 92%–100% in LP, avoiding the 62%–82% domain collapses seen in external baselines.'
+    },
+    overlap: {
+      src: 'assets/overlap_free.png',
+      label: 'overlap-free evaluation',
+      alt: 'Scatter plot of 12-task non-TUH accuracy versus strict 9-task overlap-free accuracy for Full-FT and LP, showing widened margins for scaled LaBraM.',
+      caption: 'Excluding overlapping pretraining sources widens scaled LaBraM’s lead (+3.15 pp FT-9, +3.56 pp LP-9), separating all six Large/Huge/Giant models above every baseline.'
+    },
+    scaling: {
+      src: 'assets/scaling_laws.png',
+      label: 'Chinchilla scaling law',
+      alt: 'Unified compute and masked-token loss scaling law across ten scaled LaBraM encoders, showing Chinchilla power-law fit and cross-model Full-FT correlation.',
+      caption: 'Same-tokenizer Atom pretraining loss obeys a Chinchilla-form power law (R² = 0.994) and closely predicts cross-model Full-FT gains (R² = 0.914, ρ = −0.975).'
     },
     training: {
       src: 'assets/training_transfer.png',
-      label: 'training dynamics comparison',
-      alt: 'Training loss, Full-FT and selected-readout LP across the same checkpoints for Atom-B, Atom-L, Molecule-B and Molecule-L.',
-      caption: 'Lower pretraining loss does not guarantee better transfer. Loss, Full-FT and LP are aligned within each model.'
+      label: 'optimization versus transfer',
+      alt: 'Training loss, Full-FT, and LP trajectories across checkpoints for Atom-B, Atom-L, Molecule-B, and Molecule-L.',
+      caption: 'Within a single run, continuing to lower masked-token pretraining loss frequently decouples from and degrades downstream Full-FT and LP transfer.'
+    },
+    eegllm: {
+      src: 'assets/eeg_llm.png',
+      label: 'EEG-Qwen3 scaling matrix',
+      alt: 'Joint 23-task EEG-Qwen3 balanced accuracy across 10 EEG encoders and 6 Qwen3 sizes from 0.6B to 32B.',
+      caption: 'Unified 23-task EEG–Qwen3 (0.6B–32B) decoding peaks with Molecule-H + Qwen3-8B (50.50%); scaling EEG representations outweighs enlarging the LLM.'
     }
   };
   const figureTabs = [...document.querySelectorAll('[data-figure]')];
