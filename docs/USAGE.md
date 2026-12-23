@@ -103,7 +103,7 @@ The report evaluates seeds **42, 10 and 5**. Its hyperparameter grids are:
 - Full-FT: learning rate `{1e-4, 3e-4, 1e-3}` × layer decay `{0.75, 1.0}`.
 - LP: learning rate `{1e-4, 5e-4, 1e-3}` × weight decay `{0, 0.05, 0.1}`.
 
-Each launcher invocation performs one fit. The report uses seed42 test performance to select hyperparameters before reusing them for seeds 10 and 5; its main LP comparison selects the higher available pooled or no-pool three-seed mean for each model and task. See the [technical report](../site/assets/report.pdf) for checkpoint selection, task splits and the full evaluation protocol.
+Each launcher invocation performs one fit. Within each fit, validation balanced accuracy selects the epoch; hyperparameters and LP readouts are selected based on performance with seed 42 and reused unchanged for seeds 10 and 5 (with SleepEDF fixed to Pooled). See the [technical report](../site/assets/report.pdf) for checkpoint selection, task splits, and the full evaluation protocol.
 
 ## Pretraining pipelines
 

@@ -2,7 +2,7 @@
 :root {
   --ink: #EEF5F8; --body: #ADC0C9; --muted: #8CA6B3;
   --accent: #83D5E8; --accent-dark: #B6E9F3; --navy: #D2E7EF;
-  --quark: #75A6E5; --atom: #53C8CC; --molecule: #A5CFE0;
+  --quark: #6CA8EE; --atom: #42C6B7; --molecule: #A78BFA;
   --line: #25434F; --paper: #0F2A36; --canvas: #0B2028; --soft: #102D3B;
   --baseline: #698390; --radius: 2px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -89,7 +89,8 @@ p { color: var(--body); }
 .figure-section { padding-top: 80px; }
 .figure-card { border: 1px solid #345463; border-radius: 3px; overflow: hidden; background: #0B2028; }
 .figure-toolbar { padding: 0 22px; min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); }
-.figure-tabs { display: flex; gap: 24px; align-self: stretch; }
+.figure-tabs { display: flex; gap: 22px; align-self: stretch; overflow-x: auto; scrollbar-width: none; }
+.figure-tabs::-webkit-scrollbar { display: none; }
 .figure-tabs button { border: 0; border-bottom: 2px solid transparent; background: none; padding: 18px 0 16px; color: var(--muted); font-size: 11px; font-weight: 500; white-space: nowrap; }
 .figure-tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--accent-dark); font-weight: 650; }
 .figure-tabs button:hover { color: var(--accent); }
