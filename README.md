@@ -18,8 +18,6 @@ Jun-Yu Pan · Ruicheng Yin · Bao-Liang Lu · Dongsheng Li · Wei-Long Zheng · 
 
 </div>
 
-> **Update (v2 Technical Report):** Expanded with Chinchilla-form pretraining scaling laws, within-run optimization–transfer diagnostics, layer-depth and readout geometry probes, strict overlap-free subset analyses, and redesigned figures.
-
 Holding LaBraM's Transformer encoder and masked neural-token pretraining objective fixed, we train **10 encoders** (**5.8M–1.97B parameters**) across three progressively broader EEG corpora (**25,067–79,910 hours**, over **500 datasets**) and evaluate them across **23 downstream tasks** against **16 pretrained baselines** and **3 supervised models** under full fine-tuning, linear probing, and unified EEG–Qwen3 classification.
 
 <p align="center"><img src="docs/assets/overview.png" width="860" alt="Overview of LaBraM at Scale: pretraining corpora, fixed architecture scaling from 5.8M to 1.97B, and headline 23-task results."></p>
